@@ -40,13 +40,13 @@ class Context {
       return;
     }
     
-    if(next.GetName() == "Exit" && !IsExitUnblocked)
+    if(next.GetName().ToLower() == "exit" && !IsExitUnblocked)
     {
         Typewriter.WriteLine("Døren er blokeret! Du skal bruge en brandøkse for komme igennem.");
         return;
     }
 
-    if(next.GetName() == "Kantine" && !IsCanteenFireOut)
+    if(next.GetName().ToLower() == "kantine" && !IsCanteenFireOut)
     {
         Typewriter.WriteLine("Der er brand i kantinen! Du skal bruge en brandslukker for komme igennem.");
         return;

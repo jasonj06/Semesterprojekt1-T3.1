@@ -117,6 +117,14 @@ class Room : Node
 
   public override Room? FollowEdge(string destination)
   {
-    return (Room?)base.FollowEdge(destination);
+  string mappedDestination = destination.ToLowerInvariant() switch
+      {
+    "nord" => "north",
+    "syd" => "south",
+    "vest" => "west",
+    "øst" => "east",
+    _ => destination
+  };
+  return (Room?)base.FollowEdge(mappedDestination);
   }
 }
