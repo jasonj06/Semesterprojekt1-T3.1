@@ -1,5 +1,33 @@
 static class Situation
 {
+  public static int FallenShelf()
+  {
+    Console.WriteLine();
+    Console.WriteLine("--- Væltet reol - spærret flugtvej ---");
+    Typewriter.WriteLine("En tung reol er væltet i kontrolrummet og blokerer passagen til Gang mod Nord.");
+    Typewriter.WriteLine("Hvad vil du gøre?");
+    Console.WriteLine("1. Skub reolen væk.");
+    Console.WriteLine("2. Klatr over reolen.");
+    Console.WriteLine("3. Gå tilbage og fortsæt ad en anden vej.");
+
+    Console.Write("> ");
+    string? input = Console.ReadLine();
+    while (input != "1" && input != "2" && input != "3")
+    {
+      if (input == null)
+      {
+        return 0;
+      }
+
+      Typewriter.WriteLine("Skriv 1, 2 eller 3 for at vælge.");
+      Console.Write("> ");
+      input = Console.ReadLine();
+    }
+
+    int choice = int.Parse(input);
+    return choice;
+  }
+
   public static void Explosion()
   {
     Typewriter.WriteLine("En dyb rumlen bryder gennem maskinernes støj.");

@@ -5,6 +5,7 @@ class Context {
   Room current;
   bool done = false;
   bool won = false;
+  private bool hasSeenFallenShelf = false;
   public bool IsExitUnblocked = false;
   public bool IsCanteenFireOut = false;
   private readonly Minimap minimap = new Minimap();
@@ -39,6 +40,13 @@ class Context {
       Typewriter.WriteLine("Du kan ikke gå til " + destination + " herfra.");
       return;
     }
+
+    // The fallen shelf blocks the same passage from both sides.
+    if ((current.GetName() == "Kontrolrum" && next.GetName() == "Gang mod Nord") ||
+        (current.GetName() == "Gang mod Nord" && next.GetName() == "Kontrolrum")) {
+      Typewriter.WriteLine("Den væltede reol spærrer passagen mellem Kontrolrum og Gang mod Nord.");
+      return;
+    }
     
     if(next.GetName().ToLower() == "exit" && !IsExitUnblocked)
     {
@@ -70,6 +78,15 @@ class Context {
     }
 
     ShowCurrentRoom();
+    if (current.GetName() == "Kontrolrum" && !hasSeenFallenShelf) {
+      int choice = Situation.FallenShelf();
+      if (choice == 0) {
+        MakeDone();
+        return;
+      }
+      hasSeenFallenShelf = true;
+    }
+
     if (current.GetName() == "Samlingspunkt") {
       Quiz.StartQuiz();
       MakeDone();
