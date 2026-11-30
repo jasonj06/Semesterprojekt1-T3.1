@@ -224,6 +224,22 @@ class Game
 
     switch (item.GetItemType())
     {
+      case "Førstehjælp":
+        inventory.RemoveItem(item);
+        Typewriter.WriteLine("Du bruger førstehjælpskassen. Det tager 20 ture.");
+
+        // Gå én tur frem ad gangen, så hændelser også bliver udløst undervejs.
+        for (int i = 0; i < 20; i++)
+        {
+          context.Timer.Advance();
+          if (context.IsDone())
+          {
+            return;
+          }
+        }
+
+        Console.WriteLine("Tur: " + context.Timer.CurrentTurn);
+        break;
       case "Dokument":
         Typewriter.WriteLine(item.Read());
         break;
