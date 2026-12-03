@@ -81,7 +81,7 @@ class World {
   // Place the items in the rooms where the player can find them.
 
   // Brandslukker
-  kemikalielager.AddItem(new Item("1", "Brandslukker",
+  teknikrum.AddItem(new Item("1", "Brandslukker",
       "Bruges til at slukke en mindre brand, hvis det er sikkert",
       "Sikkerhedsudstyr", true));
 
