@@ -145,23 +145,23 @@ class Game
       }
     }
     if (context.HasWon()) {
-      Console.WriteLine("Tak fordi du spillede!");
+      Typewriter.WriteLine("Tak fordi du spillede!");
     } else {
-      Typewriter.WriteLine("Game Over 😥");
+      Typewriter.WriteLine("Du tog de forkerte beslutninger og blev fanget i bygningen.");
     }
   }
 
   // Info and help share this command list.
   private static void ShowCommands()
   {
-    Console.WriteLine("--- Kommandoer ---");
-    Console.WriteLine(" - gå <rumnavn>  Gå til et rum");
-    Console.WriteLine(" - søg  Søg efter genstande i rummet");
-    Console.WriteLine(" - tag <genstand>  Saml en genstand op");
-    Console.WriteLine(" - brug <genstand>  Brug en genstand fra din inventory");
-    Console.WriteLine(" - inventory, inv  Vis dine genstande");
-    Console.WriteLine(" - info, help  Vis alle kommandoer");
-    Console.WriteLine(" - stop, exit, quit, bye  Afslut spillet");
+    Typewriter.WriteLine("--- Kommandoer ---");
+    Typewriter.WriteLine(" - gå <rumnavn>  Gå til et rum");
+    Typewriter.WriteLine(" - søg  Søg efter genstande i rummet");
+    Typewriter.WriteLine(" - tag <genstand>  Saml en genstand op");
+    Typewriter.WriteLine(" - brug <genstand>  Brug en genstand fra din inventory");
+    Typewriter.WriteLine(" - inventory, inv  Vis dine genstande");
+    Typewriter.WriteLine(" - info, help  Vis alle kommandoer");
+    Typewriter.WriteLine(" - stop, exit, quit, bye  Afslut spillet");
   }
 
   private static void UseItem(string itemName)
@@ -190,24 +190,24 @@ class Game
       }
 
       //Melanie tutorial message
-      Console.WriteLine("===== TUTORIAL GENNEMFØRT =====");
+      Typewriter.WriteLine("===== TUTORIAL GENNEMFØRT =====");
       Console.WriteLine();
-      Console.WriteLine("Du har nu gennemgået virksomhedens sikkerhedsprocedurer.");
-      Console.WriteLine("Du har lært at søge efter, finde og bruge genstande.");
+      Typewriter.WriteLine("Du har nu gennemgået virksomhedens sikkerhedsprocedurer.");
+      Typewriter.WriteLine("Du har lært at søge efter, finde og bruge genstande.");
       Console.WriteLine();
-      Console.WriteLine("Du har nu adgang til bygningens minimap,");
-      Console.WriteLine("som kan hjælpe dig med at navigere under evakueringen.");
+      Typewriter.WriteLine("Du har nu adgang til bygningens minimap,");
+      Typewriter.WriteLine("som kan hjælpe dig med at navigere under evakueringen.");
       Console.WriteLine();
-      Console.WriteLine("----- YDERLIGERE KOMMANDOER -----");
-      Console.WriteLine("gå [rum]        - Bevæg dig til et tilstødende rum.");
-      Console.WriteLine("help            - Se en liste over tilgængelige kommandoer.");
+      Typewriter.WriteLine("----- YDERLIGERE KOMMANDOER -----");
+      Typewriter.WriteLine("gå [rum]        - Bevæg dig til et tilstødende rum.");
+      Typewriter.WriteLine("help            - Se en liste over tilgængelige kommandoer.");
       Console.WriteLine();
-      Console.WriteLine("Du er nu klar til at bevæge dig rundt i bygningen.");
-      Console.WriteLine("Husk, at dine beslutninger kan have konsekvenser.");
-      Console.WriteLine("===============================");
+      Typewriter.WriteLine("Du er nu klar til at bevæge dig rundt i bygningen.");
+      Typewriter.WriteLine("Husk, at dine beslutninger kan have konsekvenser.");
+      Typewriter.WriteLine("===============================");
       Console.WriteLine();
       
-      Console.WriteLine("Tryk Enter for at vende tilbage til rummet.");
+      Typewriter.WriteLine("Tryk Enter for at vende tilbage til rummet.");
       if (Console.ReadLine() == null)
       {
         context.MakeDone();
@@ -226,7 +226,7 @@ class Game
     {
       case "Førstehjælp":
         inventory.RemoveItem(item);
-        Typewriter.WriteLine("Du bruger førstehjælpskassen. Det tager 20 ture.");
+        Typewriter.WriteLine("Du bruger førstehjælpskassen. Du bruger førstehjælpskassen til at behandle dine skader og forbrændinger, men dette tager dig lang tid.");
 
         // Gå én tur frem ad gangen, så hændelser også bliver udløst undervejs.
         for (int i = 0; i < 20; i++)
@@ -257,7 +257,7 @@ class Game
         if(context.GetCurrent().GetName().ToLower() == "kontor")
         {
             context.IsExitUnblocked = true;
-            Typewriter.WriteLine("Du svinger brandøksen og smadre blokeringen til udgangen");
+            Typewriter.WriteLine("Du svinger med alt din kraft brandøksen og smadre blokeringen til udgangen");
         }
         else
         {
