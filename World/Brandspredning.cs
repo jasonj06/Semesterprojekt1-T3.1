@@ -7,19 +7,19 @@ public class BrandSpredning
         switch (turn)
         {
             case 5:
-                Typewriter.WriteLine("Der kommer en dump lyd fra gangen, og en svag lugt af røg breder sig.");
+                Typewriter.WriteLineColor("red", "Der kommer en dump lyd fra gangen, og en svag lugt af røg breder sig.");
                 break;
 
             case 15:
-                Typewriter.WriteLine("Røg siver nu ind under dørene. Du begynder at hoste.");
+                Typewriter.WriteLineColor("red", "Røg siver nu ind under dørene. Du begynder at hoste.");
                 break;
 
             case 30:
-                Typewriter.WriteLine("Røgen er tyk og sort. Det svier i øjnene – du skal ud nu!");
+                Typewriter.WriteLineColor("red", "Røgen er tyk og sort. Det svier i øjnene – du skal ud nu!");
                 break;
 
             case 35:
-                Typewriter.WriteLine("Røgen overmander dig, og du besvimer. Game Over!");
+                Typewriter.WriteLineColor("red", "Røgen overmander dig, og du besvimer. Game Over!");
                 return true; // Signalerer at spillet er tabt
         }
 
