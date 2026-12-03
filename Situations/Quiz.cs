@@ -108,6 +108,9 @@ class Quiz {
         if (correctAnswers == questions.Length) {
             Typewriter.WriteLine("Flot klaret! Du har vist, at du forstår de vigtigste sikkerhedsprocedurer ved brand," +
                                  " kemikalieudslip og evakuering. Husk, at din egen og andres sikkerhed altid kommer først.");
+        } else {
+            Typewriter.WriteLine("Godt forsøg! Bereskabets forklaring på spørgsmålene du ikke lige fik svaret rigtigt på, " + 
+                                 "gav forhåbentligt noget indsigt i den rigtige handling.");
         }
     }
 }
