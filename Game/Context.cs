@@ -24,7 +24,6 @@ class Context {
   }
 
   public void ShowCurrentRoom() {
-    Console.WriteLine("Tur: " + Timer.CurrentTurn);
     var (textWidth, mapEndRow) = minimap.Show(current);
     current.Welcome(textWidth);
 

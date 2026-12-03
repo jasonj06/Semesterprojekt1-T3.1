@@ -238,7 +238,6 @@ class Game
           }
         }
 
-        Console.WriteLine("Tur: " + context.Timer.CurrentTurn);
         break;
       case "Dokument":
         Typewriter.WriteLine(item.Read());
@@ -258,7 +257,7 @@ class Game
         if(context.GetCurrent().GetName().ToLower() == "kontor")
         {
             context.IsExitUnblocked = true;
-            Typewriter.WriteLine("Du swinger brandøksen og smadre blokeringen til udgangen");
+            Typewriter.WriteLine("Du svinger brandøksen og smadre blokeringen til udgangen");
         }
         else
         {
