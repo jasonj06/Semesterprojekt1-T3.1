@@ -8,6 +8,8 @@ class Context {
   private bool hasSeenFallenShelf = false;
   public bool IsExitUnblocked = false;
   public bool IsCanteenFireOut = false;
+  public bool hasPassedNarrowPassage = false;
+  public bool hasSeenNarrowPassage = false;
   private readonly Minimap minimap = new Minimap();
   public TurnTimer Timer { get; } = new TurnTimer();
 
@@ -24,6 +26,8 @@ class Context {
   }
 
   public void ShowCurrentRoom() {
+    // 50 turer, tilfældigt tal jeg lige fandt på, bør ændres til noget der giver mening
+    Console.WriteLine("Tur: " + Timer.CurrentTurn + "/50");
     var (textWidth, mapEndRow) = minimap.Show(current);
     current.Welcome(textWidth);
 
@@ -46,6 +50,26 @@ class Context {
       Typewriter.WriteLine("Den væltede reol spærrer passagen mellem Kontrolrum og Gang mod Nord.");
       return;
     }
+
+    // Message regarding narrow passage
+    if ((current.GetName() == "Gang mod Vest" && next.GetName() == "Kontor" && !hasSeenNarrowPassage) ||
+        (current.GetName() == "Kontor" && next.GetName() == "Gang mod Vest" && !hasSeenNarrowPassage)) {
+      int choice = Situation.NarrowPassage();
+      switch (choice)
+      {
+        case 0: // null case
+          MakeDone();
+          break;
+        case 1:
+          return;
+        case 2:
+        Console.WriteLine("du vælger at gå igennem");
+        hasPassedNarrowPassage = true;
+        current = next;
+        break;
+      }
+      hasSeenNarrowPassage = true;
+    }
     
     if(next.GetName().ToLower() == "exit" && !IsExitUnblocked)
     {
@@ -64,8 +88,10 @@ class Context {
       Console.Clear();
     }
 
-    // Only a successful move advances the timer.
+    // Only a successful move advances the timer. (Twice if narrow passage is true)
     Timer.Advance();
+    if (hasPassedNarrowPassage) {Timer.Advance();}
+
     if (done) {
       return;
     }
