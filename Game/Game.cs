@@ -116,7 +116,6 @@ class Game
           }
           break;
         case "søg":
-        case "sog":
           context.GetCurrent().Search();
           break;
         case "tag":
