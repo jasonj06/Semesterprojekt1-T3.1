@@ -8,6 +8,7 @@ class Context {
   private bool hasSeenFallenShelf = false;
   public bool IsExitUnblocked = false;
   public bool IsCanteenFireOut = false;
+  public bool HasVisitedLab = false;
   public bool hasPassedNarrowPassage = false;
   public bool hasSeenNarrowPassage = false;
   private readonly Minimap minimap = new Minimap();
@@ -103,6 +104,12 @@ class Context {
     }
 
     ShowCurrentRoom();
+    if(current.GetName() == "Laboratoriet" && !HasVisitedLab)
+    {
+        HasVisitedLab = true;
+        Timer.SetTurn(47);
+        Typewriter.WriteLineColor("Red", "Du indhånder giftige gasser, som gør dig svimmel og dårlig.");
+    }
     if (current.GetName() == "Kontrolrum" && !hasSeenFallenShelf) {
       int choice = Situation.FallenShelf();
       if (choice == 0) {

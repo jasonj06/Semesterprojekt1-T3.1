@@ -68,7 +68,7 @@ class Game
 //Tilføjer en turn til brandspredning og tjekker hvad den er.
     context.Timer.TurnChanged += (turn) =>
     {
-      if (brandSpredning.CheckTurn(turn))
+      if (brandSpredning.CheckTurn(turn, context.HasVisitedLab))
       {
         context.MakeDone();
       }
