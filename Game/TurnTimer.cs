@@ -13,10 +13,10 @@ class TurnTimer
 
   public void SetTurn(int turn)
   {
-      if(turn > CurrentTurn)
-      {
-          CurrentTurn = turn;
-          TurnChanged?.Invoke(CurrentTurn);
-      }
+    if (turn > CurrentTurn)
+    {
+      CurrentTurn = turn;
+      TurnChanged?.Invoke(CurrentTurn);
+    }
   }
 }

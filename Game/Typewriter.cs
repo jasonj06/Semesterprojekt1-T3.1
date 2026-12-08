@@ -2,39 +2,38 @@ static class Typewriter
 {
   private const int LetterDelayMs = 5;
 
-public static void WriteLine(string text)
-{
-  if (Console.IsOutputRedirected)
+  public static void WriteLine(string text)
   {
-    Console.WriteLine(text);
-    return;
-  }
-
-  bool skipAnimation = false;
-
-  foreach (var letter in text.EnumerateRunes())
-  {
-    // checker om en tast er blevet trykket
-    while (!skipAnimation && Console.KeyAvailable)
+    if (Console.IsOutputRedirected)
     {
-      // intercept, går at enter ikke laver linjeskift
-      var key = Console.ReadKey(intercept: true);
-      if (key.Key == ConsoleKey.Enter)
+      Console.WriteLine(text);
+      return;
+    }
+
+    bool skipAnimation = false;
+
+    foreach (var letter in text.EnumerateRunes())
+    {
+      // Enter springer resten af animationen over.
+      while (!skipAnimation && Console.KeyAvailable)
       {
-        skipAnimation = true;
+        var key = Console.ReadKey(intercept: true);
+        if (key.Key == ConsoleKey.Enter)
+        {
+          skipAnimation = true;
+        }
+      }
+
+      Console.Write(letter.ToString());
+
+      if (!skipAnimation)
+      {
+        Thread.Sleep(LetterDelayMs);
       }
     }
 
-    Console.Write(letter.ToString());
-
-    if (!skipAnimation)
-    {
-      Thread.Sleep(LetterDelayMs);
-    }
+    Console.WriteLine();
   }
-
-  Console.WriteLine();
-}
 
   public static void WriteLineColor(string color, string text)
   {

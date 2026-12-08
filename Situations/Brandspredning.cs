@@ -1,12 +1,11 @@
-//tilføjer en class for røg hvis den nu skulle opdateres senere i stedet for at hardcode den.
-//Har bare lavet en bool som checker hvilken turn vi er på, og hvis det er 5 15 30 35 så skriver den med typewriter
+// Reagerer på turantallet med røg og afslutning af spillet.
 public class BrandSpredning
 {
-    public bool CheckTurn(int turn, bool HasVisitedLab)
+    public bool CheckTurn(int turn, bool hasVisitedLab)
     {
-        if(turn >= 50)
+        if (turn >= 50)
         {
-            if(HasVisitedLab)
+            if (hasVisitedLab)
             {
                 Typewriter.WriteLineColor("Red", "De gifte gasser fra Laboratoriet har overmandet dig, og du besvimmer i røgen. Game Over!");
             }

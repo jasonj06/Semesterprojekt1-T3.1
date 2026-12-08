@@ -63,30 +63,28 @@ class Context {
         case 1:
           return;
         case 2:
-        Console.WriteLine("du vælger at gå igennem");
-        hasPassedNarrowPassage = true;
-        current = next;
-        break;
+          Console.WriteLine("du vælger at gå igennem");
+          hasPassedNarrowPassage = true;
+          current = next;
+          break;
       }
       hasSeenNarrowPassage = true;
     }
     
-    if(next.GetName().ToLower() == "exit" && !IsExitUnblocked)
+    if (next.GetName().ToLower() == "exit" && !IsExitUnblocked)
     {
-        Typewriter.WriteLine("Døren er blokeret! Du skal bruge en brandøkse for komme igennem.");
-        return;
+      Typewriter.WriteLine("Døren er blokeret! Du skal bruge en brandøkse for komme igennem.");
+      return;
     }
 
-    if(next.GetName().ToLower() == "kantine" && !IsCanteenFireOut)
+    if (next.GetName().ToLower() == "kantine" && !IsCanteenFireOut)
     {
-        Typewriter.WriteLine("Der er brand i kantinen! Du skal bruge en brandslukker for komme igennem.");
-        return;
+      Typewriter.WriteLine("Der er brand i kantinen! Du skal bruge en brandslukker for komme igennem.");
+      return;
     }
     
     current = next;
-    if (!Console.IsOutputRedirected) {
-      Console.Clear();
-    }
+    GameScreens.Clear();
 
     // En skade fra reolen eller passagen gør, at et rumskift tager to ture.
     int turnsPerMove = 1;
@@ -104,16 +102,16 @@ class Context {
 
     if (current.GetName() == "Exit") {
       won = true;
-      ShowWinScreen();
+      GameScreens.ShowWin();
       return;
     }
 
     ShowCurrentRoom();
-    if(current.GetName() == "Laboratoriet" && !HasVisitedLab)
+    if (current.GetName() == "Laboratoriet" && !HasVisitedLab)
     {
-        HasVisitedLab = true;
-        Timer.SetTurn(47);
-        Typewriter.WriteLineColor("Red", "Du indhånder giftige gasser, som gør dig svimmel og dårlig.");
+      HasVisitedLab = true;
+      Timer.SetTurn(47);
+      Typewriter.WriteLineColor("Red", "Du indhånder giftige gasser, som gør dig svimmel og dårlig.");
     }
     if (current.GetName() == "Kontrolrum" && !hasSeenFallenShelf) {
       int choice = Situation.FallenShelf();
@@ -133,23 +131,6 @@ class Context {
     }
   }
 
-  private void ShowWinScreen() {
-    if (!Console.IsOutputRedirected) {
-      Console.Clear();
-    }
-
-    Console.WriteLine();
-    Console.WriteLine("██  █ █     ███ █ █  █  █ █ █ █ ███ ██  ███ ██  ███  █ ");
-    Console.WriteLine("█ █ █ █     █   █ █ █ █ ██  █ █ █   █ █ █   █ █ █    █ ");
-    Console.WriteLine("█ █ █ █     ██  █ █ ███ █   █ █ ██  ██  ██  █ █ ██   █ ");
-    Console.WriteLine("█ █ █ █     █   █ █ █ █ ██  █ █ █   █ █ █   █ █ █      ");
-    Console.WriteLine("██  ███     ███  █  █ █ █ █ ███ ███ █ █ ███ ██  ███  █ ");
-    Console.WriteLine();
-    Console.WriteLine("Du evakuerede!");
-    Console.WriteLine();
-    Console.WriteLine("Tryk Enter for at gå til Samlingspunkt.");
-  }
-
   public bool HasWon() {
     return won;
   }
@@ -162,4 +143,3 @@ class Context {
     return done;
   }
 }
-
