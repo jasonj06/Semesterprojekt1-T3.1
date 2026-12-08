@@ -25,6 +25,20 @@ static class Situation
     }
 
     int choice = int.Parse(input);
+    if (choice == 1)
+    {
+      Typewriter.WriteLine("Du skubber til reolen, men den vælter yderligere og rammer dit ben.");
+    }
+    else if (choice == 2)
+    {
+      Typewriter.WriteLine("Du klatrer op på reolen, men mister balancen og falder ned. Du slår dit ben.");
+    }
+
+    if (choice == 1 || choice == 2)
+    {
+      Typewriter.WriteLine("Smerten i dit ben tvinger dig til at halte. Du kan ikke længere gå særligt hurtigt.");
+    }
+
     return choice;
   }
 

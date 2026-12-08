@@ -6,6 +6,7 @@ class Context {
   bool done = false;
   bool won = false;
   private bool hasSeenFallenShelf = false;
+  private bool isInjured = false;
   public bool IsExitUnblocked = false;
   public bool IsCanteenFireOut = false;
   private readonly Minimap minimap = new Minimap();
@@ -64,10 +65,18 @@ class Context {
       Console.Clear();
     }
 
-    // Only a successful move advances the timer.
-    Timer.Advance();
-    if (done) {
-      return;
+    // En skade gør, at et rumskift tager to ture.
+    int turnsPerMove = 1;
+    if (isInjured) {
+      turnsPerMove = 2;
+    }
+
+    // Tæl turene enkeltvis, så hændelser stadig sker undervejs.
+    for (int i = 0; i < turnsPerMove; i++) {
+      Timer.Advance();
+      if (done) {
+        return;
+      }
     }
 
     if (current.GetName() == "Exit") {
@@ -82,6 +91,9 @@ class Context {
       if (choice == 0) {
         MakeDone();
         return;
+      }
+      if (choice == 1 || choice == 2) {
+        isInjured = true;
       }
       hasSeenFallenShelf = true;
     }
