@@ -9,6 +9,9 @@ class Context {
   private bool isInjured = false;
   public bool IsExitUnblocked = false;
   public bool IsCanteenFireOut = false;
+  public bool HasVisitedLab = false;
+  public bool hasPassedNarrowPassage = false;
+  public bool hasSeenNarrowPassage = false;
   private readonly Minimap minimap = new Minimap();
   public TurnTimer Timer { get; } = new TurnTimer();
 
@@ -47,6 +50,26 @@ class Context {
       Typewriter.WriteLine("Den væltede reol spærrer passagen mellem Kontrolrum og Gang mod Nord.");
       return;
     }
+
+    // Message regarding narrow passage
+    if ((current.GetName() == "Gang mod Vest" && next.GetName() == "Kontor" && !hasSeenNarrowPassage) ||
+        (current.GetName() == "Kontor" && next.GetName() == "Gang mod Vest" && !hasSeenNarrowPassage)) {
+      int choice = Situation.NarrowPassage();
+      switch (choice)
+      {
+        case 0: // null case
+          MakeDone();
+          break;
+        case 1:
+          return;
+        case 2:
+        Console.WriteLine("du vælger at gå igennem");
+        hasPassedNarrowPassage = true;
+        current = next;
+        break;
+      }
+      hasSeenNarrowPassage = true;
+    }
     
     if(next.GetName().ToLower() == "exit" && !IsExitUnblocked)
     {
@@ -65,9 +88,9 @@ class Context {
       Console.Clear();
     }
 
-    // En skade gør, at et rumskift tager to ture.
+    // En skade fra reolen eller passagen gør, at et rumskift tager to ture.
     int turnsPerMove = 1;
-    if (isInjured) {
+    if (isInjured || hasPassedNarrowPassage) {
       turnsPerMove = 2;
     }
 
@@ -86,6 +109,12 @@ class Context {
     }
 
     ShowCurrentRoom();
+    if(current.GetName() == "Laboratoriet" && !HasVisitedLab)
+    {
+        HasVisitedLab = true;
+        Timer.SetTurn(47);
+        Typewriter.WriteLineColor("Red", "Du indhånder giftige gasser, som gør dig svimmel og dårlig.");
+    }
     if (current.GetName() == "Kontrolrum" && !hasSeenFallenShelf) {
       int choice = Situation.FallenShelf();
       if (choice == 0) {

@@ -96,6 +96,45 @@ static class Situation
     Console.WriteLine();
   }
 
+  public static int NarrowPassage()
+  {
+    Typewriter.WriteLineColor("red","Mellem Kontor og Gang mod vest er en meget snæver passage med væltet objekter. " +
+                                    "Du kan måske eller måske ikke lige nå at presse dig igennem.");
+    Typewriter.WriteLineColor("red","Skriv \"ja\" for at fortsætte igennem, \"nej\" hvis ikke.");
+
+    Console.Write("> ");
+    string? input = Console.ReadLine();
+    while (input != "ja" && input != "nej") {
+      if (input == null) {
+        return 0;
+      }
+      Typewriter.WriteLine("Du skrev ikke ja eller nej, prøv igen...");
+      Console.Write("> ");
+      input = Console.ReadLine();
+    }
+    if (input == "nej") {
+      return 1;
+    }
+
+    if (input == "ja") {
+      Typewriter.WriteLine("Du forsøger at krybe dig gennem den snævre passage.");
+      Typewriter.WriteLine("Du skynder dig, men pludselig rammer dit ben noget skarpt.");
+      Typewriter.WriteLine("Du kigger et kort øjeblik ned, og ser en kæmpe flænge i dit ben. Du bløder.");
+      Typewriter.WriteLine("Du rykker genstanden du skåret dig på til siden.");
+      Typewriter.WriteLine("Det er nu sværer for dig at gå. Hver bevægelse tager nu 2 turer.");
+      Console.WriteLine("Tryk Enter for at fortsætte");
+      Console.ReadLine();
+      return 2;
+    }
+
+    // Snæver passage mellem "gang mod vest" og "kontor" (øst for "gang mod vest")
+    // Stiller spørgsmål til om man vil gå gennem passagen
+    // Hvis ja: hver bevægelse increaser Tur med 2 (incremental så brandspredning stadig virker)
+
+    return 0;
+  }
+
+
   private static void Pause(int milliseconds)
   {
     if (!Console.IsOutputRedirected)

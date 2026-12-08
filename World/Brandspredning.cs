@@ -2,8 +2,20 @@
 //Har bare lavet en bool som checker hvilken turn vi er på, og hvis det er 5 15 30 35 så skriver den med typewriter
 public class BrandSpredning
 {
-    public bool CheckTurn(int turn)
+    public bool CheckTurn(int turn, bool HasVisitedLab)
     {
+        if(turn >= 50)
+        {
+            if(HasVisitedLab)
+            {
+                Typewriter.WriteLineColor("Red", "De gifte gasser fra Laboratoriet har overmandet dig, og du besvimmer i røgen. Game Over!");
+            }
+            else
+            {
+                Typewriter.WriteLineColor("Red", "Du besvimmer fordi røgen overmander dig. Game Over!");
+            }
+            return true;
+        }
         switch (turn)
         {
             case 5:
