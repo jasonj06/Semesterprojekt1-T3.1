@@ -5,12 +5,12 @@ class Context {
   Room current;
   bool done = false;
   bool won = false;
-  private bool hasSeenFallenShelf = false;
-  private bool isInjured = false;
+  private bool isShelfRemoved = false;
+  private bool isInjuredFromShelf = false;
+  private bool isInjuredFromPassage = false;
   public bool IsExitUnblocked = false;
   public bool IsCanteenFireOut = false;
   public bool HasVisitedLab = false;
-  public bool hasPassedNarrowPassage = false;
   public bool hasSeenNarrowPassage = false;
   private readonly Minimap minimap = new Minimap();
   public TurnTimer Timer { get; } = new TurnTimer();
@@ -28,6 +28,7 @@ class Context {
   }
 
   public void ShowCurrentRoom() {
+    // Console.WriteLine("Tur: " + Timer.CurrentTurn);
     var (textWidth, mapEndRow) = minimap.Show(current);
     current.Welcome(textWidth);
 
@@ -44,9 +45,10 @@ class Context {
       return;
     }
 
-    // The fallen shelf blocks the same passage from both sides.
-    if ((current.GetName() == "Kontrolrum" && next.GetName() == "Gang mod Nord") ||
-        (current.GetName() == "Gang mod Nord" && next.GetName() == "Kontrolrum")) {
+    // Reolen spærrer fra begge sider, indtil spilleren har fået den væk.
+    if (!isShelfRemoved &&
+        ((current.GetName() == "Kontrolrum" && next.GetName() == "Gang mod Nord") ||
+         (current.GetName() == "Gang mod Nord" && next.GetName() == "Kontrolrum"))) {
       Typewriter.WriteLine("Den væltede reol spærrer passagen mellem Kontrolrum og Gang mod Nord.");
       return;
     }
@@ -54,17 +56,17 @@ class Context {
     // Message regarding narrow passage
     if ((current.GetName() == "Gang mod Vest" && next.GetName() == "Kontor" && !hasSeenNarrowPassage) ||
         (current.GetName() == "Kontor" && next.GetName() == "Gang mod Vest" && !hasSeenNarrowPassage)) {
-      int choice = Situation.NarrowPassage();
+      int choice = Situation.NarrowPassage(isInjuredFromShelf);
       switch (choice)
       {
         case 0: // null case
           MakeDone();
-          break;
+          return;
         case 1:
           return;
         case 2:
           Console.WriteLine("du vælger at gå igennem");
-          hasPassedNarrowPassage = true;
+          isInjuredFromPassage = true;
           current = next;
           break;
       }
@@ -86,10 +88,13 @@ class Context {
     current = next;
     GameScreens.Clear();
 
-    // En skade fra reolen eller passagen gør, at et rumskift tager to ture.
+    // Hver skade fordobler tiden: én skade giver 2 ture, begge giver 4.
     int turnsPerMove = 1;
-    if (isInjured || hasPassedNarrowPassage) {
-      turnsPerMove = 2;
+    if (isInjuredFromShelf) {
+      turnsPerMove *= 2;
+    }
+    if (isInjuredFromPassage) {
+      turnsPerMove *= 2;
     }
 
     // Tæl turene enkeltvis, så hændelser stadig sker undervejs.
@@ -113,16 +118,16 @@ class Context {
       Timer.SetTurn(47);
       Typewriter.WriteLineColor("Red", "Du indhånder giftige gasser, som gør dig svimmel og dårlig.");
     }
-    if (current.GetName() == "Kontrolrum" && !hasSeenFallenShelf) {
-      int choice = Situation.FallenShelf();
+    if (current.GetName() == "Kontrolrum" && !isShelfRemoved) {
+      int choice = Situation.FallenShelf(isInjuredFromPassage);
       if (choice == 0) {
         MakeDone();
         return;
       }
       if (choice == 1 || choice == 2) {
-        isInjured = true;
+        isInjuredFromShelf = true;
+        isShelfRemoved = true;
       }
-      hasSeenFallenShelf = true;
 
       // Valg 3 fører tilbage til gangen. De andre valg bliver i kontrolrummet.
       if (choice == 3) {
@@ -130,6 +135,7 @@ class Context {
         return;
       }
       ShowCurrentRoom();
+
     }
 
     if (current.GetName() == "Samlingspunkt") {

@@ -1,6 +1,6 @@
 static class Situation
 {
-  public static int FallenShelf()
+  public static int FallenShelf(bool isAlreadyInjured)
   {
     Console.WriteLine();
     Console.WriteLine("--- Væltet reol - spærret flugtvej ---");
@@ -41,7 +41,15 @@ static class Situation
     if (choice == 1 || choice == 2)
     {
       Typewriter.WriteLine("Smerten i dit ben tvinger dig til at halte. Du kan ikke længere gå særligt hurtigt.");
-      Typewriter.WriteLine("Passagen til Gang mod Nord er stadig spærret.");
+      if (isAlreadyInjured)
+      {
+        Typewriter.WriteLine("Du har nu to skader. Hvert rumskift tager 4 ture.");
+      }
+      else
+      {
+        Typewriter.WriteLine("Hvert rumskift tager nu 2 ture.");
+      }
+      Typewriter.WriteLine("Reolen vælter til siden, og passagen til Gang mod Nord er nu fri.");
     }
 
     return choice;
@@ -101,7 +109,7 @@ static class Situation
     Console.WriteLine();
   }
 
-  public static int NarrowPassage()
+  public static int NarrowPassage(bool isAlreadyInjured)
   {
     Typewriter.WriteLineColor("red","Mellem Kontor og Gang mod vest er en meget snæver passage med væltet objekter. " +
                                     "Du kan måske eller måske ikke lige nå at presse dig igennem.");
@@ -126,7 +134,14 @@ static class Situation
       Typewriter.WriteLine("Du skynder dig, men pludselig rammer dit ben noget skarpt.");
       Typewriter.WriteLine("Du kigger et kort øjeblik ned, og ser en kæmpe flænge i dit ben. Du bløder.");
       Typewriter.WriteLine("Du rykker genstanden du skåret dig på til siden.");
-      Typewriter.WriteLine("Det er nu sværer for dig at gå. Hver bevægelse tager nu 2 turer.");
+      if (isAlreadyInjured)
+      {
+        Typewriter.WriteLine("Du har nu to skader. Hvert rumskift tager 4 ture.");
+      }
+      else
+      {
+        Typewriter.WriteLine("Det er nu sværere for dig at gå. Hvert rumskift tager 2 ture.");
+      }
       Console.WriteLine("Tryk Enter for at fortsætte");
       Console.ReadLine();
       return 2;
