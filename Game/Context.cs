@@ -123,6 +123,13 @@ class Context {
         isInjured = true;
       }
       hasSeenFallenShelf = true;
+
+      // Valg 3 fører tilbage til gangen. De andre valg bliver i kontrolrummet.
+      if (choice == 3) {
+        Transition("Mellemgang");
+        return;
+      }
+      ShowCurrentRoom();
     }
 
     if (current.GetName() == "Samlingspunkt") {

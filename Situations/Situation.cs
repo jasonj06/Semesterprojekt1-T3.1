@@ -33,10 +33,15 @@ static class Situation
     {
       Typewriter.WriteLine("Du klatrer op på reolen, men mister balancen og falder ned. Du slår dit ben.");
     }
+    else
+    {
+      Typewriter.WriteLine("Du vender om for at finde en anden vej.");
+    }
 
     if (choice == 1 || choice == 2)
     {
       Typewriter.WriteLine("Smerten i dit ben tvinger dig til at halte. Du kan ikke længere gå særligt hurtigt.");
+      Typewriter.WriteLine("Passagen til Gang mod Nord er stadig spærret.");
     }
 
     return choice;
