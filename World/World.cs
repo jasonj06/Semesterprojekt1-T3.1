@@ -1,13 +1,15 @@
-/* World class for modeling the entire in-game world
- */
+// Opretter rummene, lægger genstande i dem og forbinder rummene med hinanden.
 
 class World {
+  // Det rum, hvor spilleren starter.
   Room entry;
 
 
+  // Her bygger vi hele fabrikken, inden spillet starter.
   public World()
   {
-      // Efter rummets navn kommer forkortelsen, kolonnen og rækken på kortet.
+      // Hvert rum får et navn, en forkortelse, en plads på kortet og en beskrivelse.
+      // Kolonnen vokser mod højre på kortet, og rækken vokser nedad.
       Room reception = new Room("Reception", "RE", 0, 2,
           "Du står i receptionen. Alarmen lyder, og området er forladt. " +
           "På skranken ligger papirer og forskellige efterladte genstande. " +
@@ -78,30 +80,31 @@ class World {
           "Du er nu i sikkerhed. " +
           "Bereskabet vil stille dig nogle spørgsmål");
 
-  // Place the items in the rooms where the player can find them.
+  // Her bestemmer vi, hvilke genstande der ligger i hvilke rum fra starten.
 
-  // Brandslukker
+  // Brandslukkeren ligger i teknikrummet.
   teknikrum.AddItem(new Item("1", "Brandslukker",
       "Bruges til at slukke en mindre brand, hvis det er sikkert",
       "Sikkerhedsudstyr", true));
 
-  // Førstehjælpskasse - erstatter øjenskyl
+  // Førstehjælpskassen ligger i førstehjælpsrummet.
   foerstehjaelp.AddItem(new Item("3", "Førstehjælpskasse",
       "Bruges til at behandle skader og forbrændinger",
       "Førstehjælp", true));
 
-  // Evakueringsplanen bruges i tutorialen til at låse minimappet op.
+  // Planen findes i receptionen og bruges til at låse kortet op.
   reception.AddItem(new Item("4", "Evakueringsplan",
       "Låser minimappet op, når du bruger den",
       "Dokument", true));
 
-  // Brandøkse - nyt item
+  // Øksen skal hentes i depotet, før udgangen kan åbnes.
   depot.AddItem(new Item("5", "Brandøkse",
       "Bruges til at åbne bestemte blokerede passager",
       "Værktøj", false));
 
 
-    //1. og 2. søjle/venstre af map
+    // En forbindelse går kun én vej, så vi opretter også vejen tilbage.
+    // Først forbindelserne i venstre side af kortet.
     reception.AddEdge("east", mellemgang);
     reception.AddEdge("south", kemikalielager);
 
@@ -120,7 +123,7 @@ class World {
     gangmodvest.AddEdge("north", mellemgang);
     gangmodvest.AddEdge("east", kontor);
 
-    //3. søjle midten af mappet
+    // De midterste rum, udgangen og samlingspunktet.
     laboratoriet.AddEdge("south", gangmodnord);
 
     gangmodnord.AddEdge("north", laboratoriet);
@@ -142,7 +145,7 @@ class World {
 
     samlingspunkt.AddEdge("north", udgang);
 
-    //højre side af mappet søjle 4,5 og 6
+    // Rummene i højre side af bygningen.
 
     teknikrum.AddEdge("west", gangmodnord);
 
@@ -157,9 +160,10 @@ class World {
 
     omklaedningsrum.AddEdge("north", kantine);
 
-    this.entry = reception; //sætter start rum
+    this.entry = reception; // Spilleren starter i receptionen.
   }
 
+  // Giver startrummet videre til Context, når spillet oprettes.
   public Room GetEntry () {
     return entry;
   }

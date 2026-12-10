@@ -1,13 +1,14 @@
-// Represents an item that can be found in a room or carried by the player.
+// En genstand, som spilleren kan finde, tage med sig og bruge.
 public class Item
 {
     private string id;
     private string name;
     private string description;
     private string type;
+    // true betyder, at genstanden er beregnet til at blive brugt op.
     private bool consumable;
 
-    // Creates an item and stores the values passed to the constructor.
+    // Gemmer oplysningerne, når vi opretter en ny genstand.
     public Item(string id, string name, string description,
                 string type, bool consumable)
     {
@@ -18,37 +19,37 @@ public class Item
         this.consumable = consumable;
     }
 
-    // Returns the item's identifier.
+    // Id'et bruges til at kende genstanden i koden, fx "4" for evakueringsplanen.
     public string GetId()
     {
         return id;
     }
 
-    // Returns the item's name.
+    // Navnet er det, spilleren ser og bruger i sine kommandoer.
     public string GetName()
     {
         return name;
     }
 
-    // Returns the text describing the item.
+    // Henter den korte forklaring på, hvad genstanden er.
     public string GetDescription()
     {
         return description;
     }
 
-    // Returns the item's category.
+    // Typen afgør, hvilken handling ItemActions skal udføre, når genstanden bruges.
     public string GetItemType()
     {
         return type;
     }
 
-    // Reports whether the item should be used up after use.
+    // Fortæller, om genstanden er beregnet til at blive brugt op.
     public bool IsConsumable()
     {
         return consumable;
     }
 
-    // Returns the description as the item's readable text.
+    // Når et almindeligt dokument læses, bruger vi beskrivelsen som selve teksten.
     public string Read()
     {
         return description;

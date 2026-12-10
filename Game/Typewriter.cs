@@ -1,9 +1,13 @@
+// Får teksten frem ét tegn ad gangen, som på en skrivemaskine.
 static class Typewriter
 {
+  // Der ventes 5 millisekunder mellem tegnene.
   private const int LetterDelayMs = 5;
 
+  // Skriver en linje langsomt. Enter får resten af linjen frem med det samme.
   public static void WriteLine(string text)
   {
+    // Sendes teksten fx til en fil, skriver vi hele linjen uden ventetid.
     if (Console.IsOutputRedirected)
     {
       Console.WriteLine(text);
@@ -12,6 +16,7 @@ static class Typewriter
 
     bool skipAnimation = false;
 
+    // Denne måde at læse tegnene på kan også håndtere emoji.
     foreach (var letter in text.EnumerateRunes())
     {
       // Enter springer resten af animationen over.
@@ -35,6 +40,7 @@ static class Typewriter
     Console.WriteLine();
   }
 
+  // Skriver en linje i den valgte farve og sætter den gamle farve tilbage bagefter.
   public static void WriteLineColor(string color, string text)
   {
     if (Console.IsOutputRedirected)
@@ -45,7 +51,7 @@ static class Typewriter
 
     var originalColor = Console.ForegroundColor;
 
-    // Try to parse the color string into a ConsoleColor enum value
+    // Omsætter fx "red" til den konsolfarve, C# skal bruge.
     if (Enum.TryParse<ConsoleColor>(color, ignoreCase: true, out ConsoleColor parsedColor))
     {
       Console.ForegroundColor = parsedColor;
@@ -58,6 +64,7 @@ static class Typewriter
     }
 
     Console.WriteLine();
+    // Næste besked skal have den almindelige farve igen.
     Console.ForegroundColor = originalColor;
   }
 }

@@ -1,7 +1,7 @@
 // Samler spillets skærme og menuer.
 static class GameScreens
 {
-  // Velkomst og introduktion vises, før spilleren kan skrive kommandoer.
+  // Viser velkomsten og eksplosionen og venter på Enter begge steder.
   public static bool ShowStart()
   {
     Typewriter.WriteLine("Velkommen til vores evakuerings spil omkring kemikalie sikkerhed, tryk enter for at forsætte");
@@ -24,12 +24,12 @@ static class GameScreens
     return true;
   }
 
-  // Tutorialen får sin egen skærm og afsluttes med Enter.
+  // Viser vejledningen på sin egen skærm og venter på Enter.
   public static bool ShowTutorial()
   {
     Clear();
 
-    // Melanies tutorialtekst.
+    // Melanies tekst til startvejledningen.
     Typewriter.WriteLine("===== TUTORIAL GENNEMFØRT =====");
     Console.WriteLine();
     Typewriter.WriteLine("Du har nu gennemgået virksomhedens sikkerhedsprocedurer.");
@@ -57,11 +57,13 @@ static class GameScreens
     return true;
   }
 
+  // Rydder skærmen og viser, at spilleren er kommet ud.
   public static void ShowWin()
   {
     Clear();
 
     Console.WriteLine();
+    // De fem linjer tegner den store overskrift med bloktegn.
     Console.WriteLine("██  █ █     ███ █ █  █  █ █ █ █ ███ ██  ███ ██  ███  █ ");
     Console.WriteLine("█ █ █ █     █   █ █ █ █ ██  █ █ █   █ █ █   █ █ █    █ ");
     Console.WriteLine("█ █ █ █     ██  █ █ ███ █   █ █ ██  ██  ██  █ █ ██   █ ");
@@ -86,10 +88,11 @@ static class GameScreens
     Typewriter.WriteLine(" - stop, exit, quit, bye  Afslut spillet");
   }
 
+  // Viser spillerens genstande med et nummer foran hver plads.
   public static void ShowInventory(Inventory inventory)
   {
     List<Item> items = inventory.GetItems();
-    // Show at least four slots, with extra lines for any additional items.
+    // Vi viser mindst fire pladser, også når spilleren ikke har nogen genstande.
     int numberOfSlots = Math.Max(4, items.Count);
 
     Console.WriteLine("--- Inventory ---");

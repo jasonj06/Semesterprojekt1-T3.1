@@ -1,5 +1,8 @@
+// Viser hændelserne i spillet. Når der er et valg, sendes svaret tilbage til Context.
 static class Situation
 {
+  // Spørger, hvad spilleren vil gøre ved reolen.
+  // isAlreadyInjured fortæller, om spilleren også er skadet i den snævre passage.
   public static int FallenShelf(bool isAlreadyInjured)
   {
     Console.WriteLine();
@@ -12,10 +15,12 @@ static class Situation
 
     Console.Write("> ");
     string? input = Console.ReadLine();
+    // Vi bliver ved med at spørge, indtil svaret er 1, 2 eller 3.
     while (input != "1" && input != "2" && input != "3")
     {
       if (input == null)
       {
+        // 0 fortæller Context, at der ikke kan læses mere fra konsollen.
         return 0;
       }
 
@@ -24,6 +29,7 @@ static class Situation
       input = Console.ReadLine();
     }
 
+    // Svaret er tjekket, så vi kan lave det om fra tekst til et tal.
     int choice = int.Parse(input);
     if (choice == 1)
     {
@@ -38,6 +44,7 @@ static class Situation
       Typewriter.WriteLine("Du vender om for at finde en anden vej.");
     }
 
+    // De to forsøg på at passere reolen giver begge en skade.
     if (choice == 1 || choice == 2)
     {
       Typewriter.WriteLine("Smerten i dit ben tvinger dig til at halte. Du kan ikke længere gå særligt hurtigt.");
@@ -52,9 +59,11 @@ static class Situation
       Typewriter.WriteLine("Reolen vælter til siden, og passagen til Gang mod Nord er nu fri.");
     }
 
+    // Context bruger svaret til at åbne passagen eller gå tilbage til Mellemgang.
     return choice;
   }
 
+  // Viser eksplosionen med rød tekst og små pauser mellem beskederne.
   public static void Explosion()
   {
     Typewriter.WriteLine("En dyb rumlen bryder gennem maskinernes støj.");
@@ -62,7 +71,7 @@ static class Situation
     Pause(500);
     Console.WriteLine();
 
-    // Restore the normal text color after the explosion.
+    // Vi gemmer den gamle farve, så den røde tekst kun gælder selve eksplosionen.
     ConsoleColor previousColor = Console.ForegroundColor;
     try
     {
@@ -85,6 +94,7 @@ static class Situation
     }
     finally
     {
+      // finally kører også ved en fejl, så vi får den gamle tekstfarve tilbage.
       if (!Console.IsOutputRedirected)
       {
         Console.ForegroundColor = previousColor;
@@ -109,6 +119,9 @@ static class Situation
     Console.WriteLine();
   }
 
+  // Spørger, om spilleren vil gennem den snævre passage.
+  // Vi sender 1 tilbage for nej, 2 for ja og 0, hvis input stopper.
+  // isAlreadyInjured fortæller her, om spilleren allerede er skadet ved reolen.
   public static int NarrowPassage(bool isAlreadyInjured)
   {
     Typewriter.WriteLineColor("red","Mellem Kontor og Gang mod vest er en meget snæver passage med væltet objekter. " +
@@ -117,6 +130,7 @@ static class Situation
 
     Console.Write("> ");
     string? input = Console.ReadLine();
+    // Svaret skal være ja eller nej, før vi går videre.
     while (input != "ja" && input != "nej") {
       if (input == null) {
         return 0;
@@ -142,19 +156,19 @@ static class Situation
       {
         Typewriter.WriteLine("Det er nu sværere for dig at gå. Hvert rumskift tager 2 ture.");
       }
+      // Spilleren får tid til at læse beskeden, før bevægelsen fortsætter.
       Console.WriteLine("Tryk Enter for at fortsætte");
       Console.ReadLine();
       return 2;
     }
 
-    // Snæver passage mellem "gang mod vest" og "kontor" (øst for "gang mod vest")
-    // Stiller spørgsmål til om man vil gå gennem passagen
-    // Hvis ja: hver bevægelse increaser Tur med 2 (incremental så brandspredning stadig virker)
+    // Hvis vi mod forventning ender her uden et valg, sender vi 0 tilbage.
 
     return 0;
   }
 
 
+  // Venter et antal millisekunder i konsollen. Gemmes teksten fx i en fil, venter vi ikke.
   private static void Pause(int milliseconds)
   {
     if (!Console.IsOutputRedirected)

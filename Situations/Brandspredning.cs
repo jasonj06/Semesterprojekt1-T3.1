@@ -1,8 +1,10 @@
 // Reagerer på turantallet med røg og afslutning af spillet.
 public class BrandSpredning
 {
+    // Viser beskeden for den aktuelle tur. true betyder, at Game skal stoppe spillet.
     public bool CheckTurn(int turn, bool hasVisitedLab)
     {
+        // Laboratoriet kan springe tiden frem til tur 47, så vi har også en slutning ved 50.
         if (turn >= 50)
         {
             if (hasVisitedLab)
@@ -15,6 +17,7 @@ public class BrandSpredning
             }
             return true;
         }
+        // Tur 5, 15 og 30 giver advarsler om røg. På tur 35 taber spilleren.
         switch (turn)
         {
             case 5:

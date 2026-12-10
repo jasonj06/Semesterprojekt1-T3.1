@@ -1,11 +1,15 @@
+// Stiller sikkerhedsspørgsmålene på samlingspunktet.
 class Quiz {
+    // Ét spørgsmål samler teksten, svarmulighederne og forklaringen.
     private class Question
     {
         public readonly string question;
         public readonly string[] options;
+        // Her tæller vi fra 0, så det første svar har nummer 0 i koden.
         public readonly int correctOptionIndex;
         public readonly string explainer;
 
+        // Oplysningerne sættes, når spørgsmålet oprettes, og ændres ikke bagefter.
         public Question(string question, string[] options, int correctOptionIndex, string explainer)
         {
             this.question = question;
@@ -15,6 +19,7 @@ class Quiz {
         }
     }
 
+    // De fem spørgsmål står her i den rækkefølge, de bliver stillet.
     private static readonly Question[] questions = new Question[]
     {
         new Question(
@@ -74,6 +79,7 @@ class Quiz {
         )
     };
 
+    // Gennemgår spørgsmålene, tæller rigtige svar og viser resultatet til sidst.
     public static void StartQuiz() {
         Typewriter.WriteLineColor("darkgray", "[Du svarer på spørgsmål ved at skrive korresponderende tal til svarmulighed.]");
 
@@ -81,7 +87,7 @@ class Quiz {
 
         for (int i = 0; i < questions.Length; i++) {
             Typewriter.WriteLine(questions[i].question);
-            // Printer svarmulighederne til spørgsmålene
+            // i vælger spørgsmålet, og j løber gennem dets svarmuligheder.
             for (int j = 0; j < questions[i].options.Length; j++) {
                 Typewriter.WriteLineColor("yellow", $"[{j+1}] {questions[i].options[j]}");
             }
@@ -89,13 +95,14 @@ class Quiz {
             Console.Write("> ");
             string? input = Console.ReadLine();
    
-            // Checker om brugeren har skrevet valid input og skriver en besked hvis ikke
+            // Skriver man andet end 1, 2 eller 3, får man lov til at prøve igen.
             while (input is not ("1" or "2" or "3")) {
                 Typewriter.WriteLineColor("red", "Du skrev ikke et tal [1-3], prøv igen...");
                 Console.Write("> ");
                 input = Console.ReadLine();
             }
 
+            // Vi trækker 1 fra, så spillerens svar passer med pladserne 0, 1 og 2.
             if (int.Parse(input)-1 == questions[i].correctOptionIndex) {
                 Typewriter.WriteLineColor("green", "Korrekt!");
                 correctAnswers++;
@@ -104,6 +111,7 @@ class Quiz {
             }
         }
 
+        // Slutbeskeden afhænger af, om alle fem spørgsmål blev besvaret rigtigt.
         Typewriter.WriteLine($"Du svaret rigtigt på {correctAnswers} ud af {questions.Length} spørgsmål.");
         if (correctAnswers == questions.Length) {
             Typewriter.WriteLine("Flot klaret! Du har vist, at du forstår de vigtigste sikkerhedsprocedurer ved brand," +
